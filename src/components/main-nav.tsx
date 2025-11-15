@@ -60,7 +60,7 @@ export function MainNav() {
     <SidebarMenu>
         {menuItems.map(({ href, label, icon: Icon, tooltip }) => (
             <SidebarMenuItem key={href}>
-                <Link href={href} passHref legacyBehavior>
+                <Link href={href} asChild>
                     <SidebarMenuButton asChild isActive={pathname === href} tooltip={tooltip}>
                         <a>
                             <Icon />
@@ -85,7 +85,7 @@ export function MainNav() {
                 <SidebarMenuSub>
                     {platformItems.map(({ href, label, icon: Icon, tooltip }) => (
                         <SidebarMenuSubItem key={href}>
-                            <Link href={href} passHref legacyBehavior>
+                            <Link href={href} asChild>
                                 <SidebarMenuSubButton asChild isActive={pathname === href}>
                                     <a>
                                         <Icon />
@@ -100,7 +100,7 @@ export function MainNav() {
         </Collapsible>
         <div className="flex-1" />
         <SidebarMenuItem>
-            <Link href={settingsItem.href} passHref legacyBehavior>
+            <Link href={settingsItem.href} asChild>
                 <SidebarMenuButton asChild isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip}>
                     <a>
                         <Settings />
