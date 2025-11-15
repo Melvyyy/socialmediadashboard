@@ -60,10 +60,12 @@ export function MainNav() {
     <SidebarMenu>
         {menuItems.map(({ href, label, icon: Icon, tooltip }) => (
             <SidebarMenuItem key={href}>
-                <Link href={href} legacyBehavior passHref>
-                    <SidebarMenuButton isActive={pathname === href} tooltip={tooltip}>
-                        <Icon />
-                        <span>{label}</span>
+                <Link href={href} passHref>
+                    <SidebarMenuButton isActive={pathname === href} tooltip={tooltip} asChild>
+                        <div>
+                            <Icon />
+                            <span>{label}</span>
+                        </div>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
@@ -83,10 +85,12 @@ export function MainNav() {
                 <SidebarMenuSub>
                     {platformItems.map(({ href, label, icon: Icon, tooltip }) => (
                         <SidebarMenuSubItem key={href}>
-                            <Link href={href} legacyBehavior passHref>
-                                <SidebarMenuSubButton isActive={pathname === href}>
-                                    <Icon />
-                                    <span>{label}</span>
+                            <Link href={href} passHref>
+                                <SidebarMenuSubButton isActive={pathname === href} asChild>
+                                    <div>
+                                        <Icon />
+                                        <span>{label}</span>
+                                    </div>
                                 </SidebarMenuSubButton>
                             </Link>
                         </SidebarMenuSubItem>
@@ -96,10 +100,12 @@ export function MainNav() {
         </Collapsible>
         <div className="flex-1" />
         <SidebarMenuItem>
-            <Link href={settingsItem.href} legacyBehavior passHref>
-                <SidebarMenuButton isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip}>
-                    <Settings />
-                    <span>{settingsItem.label}</span>
+            <Link href={settingsItem.href} passHref>
+                <SidebarMenuButton isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip} asChild>
+                    <div>
+                        <Settings />
+                        <span>{settingsItem.label}</span>
+                    </div>
                 </SidebarMenuButton>
             </Link>
         </SidebarMenuItem>
