@@ -61,11 +61,9 @@ export function MainNav() {
         {menuItems.map(({ href, label, icon: Icon, tooltip }) => (
             <SidebarMenuItem key={href}>
                 <Link href={href} asChild>
-                    <SidebarMenuButton asChild isActive={pathname === href} tooltip={tooltip}>
-                        <a>
-                            <Icon />
-                            <span>{label}</span>
-                        </a>
+                    <SidebarMenuButton isActive={pathname === href} tooltip={tooltip}>
+                        <Icon />
+                        <span>{label}</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
@@ -85,7 +83,7 @@ export function MainNav() {
                 <SidebarMenuSub>
                     {platformItems.map(({ href, label, icon: Icon, tooltip }) => (
                         <SidebarMenuSubItem key={href}>
-                            <Link href={href} asChild>
+                             <Link href={href} asChild>
                                 <SidebarMenuSubButton asChild isActive={pathname === href}>
                                     <a>
                                         <Icon />
@@ -101,11 +99,9 @@ export function MainNav() {
         <div className="flex-1" />
         <SidebarMenuItem>
             <Link href={settingsItem.href} asChild>
-                <SidebarMenuButton asChild isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip}>
-                    <a>
-                        <Settings />
-                        <span>{settingsItem.label}</span>
-                    </a>
+                <SidebarMenuButton isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip}>
+                    <Settings />
+                    <span>{settingsItem.label}</span>
                 </SidebarMenuButton>
             </Link>
         </SidebarMenuItem>
