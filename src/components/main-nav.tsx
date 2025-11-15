@@ -60,12 +60,10 @@ export function MainNav() {
     <SidebarMenu>
         {menuItems.map(({ href, label, icon: Icon, tooltip }) => (
             <SidebarMenuItem key={href}>
-                <Link href={href} passHref>
-                    <SidebarMenuButton isActive={pathname === href} tooltip={tooltip} asChild>
-                        <div>
-                            <Icon />
-                            <span>{label}</span>
-                        </div>
+                <Link href={href} asChild>
+                    <SidebarMenuButton isActive={pathname === href} tooltip={tooltip}>
+                        <Icon />
+                        <span>{label}</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
@@ -85,8 +83,8 @@ export function MainNav() {
                 <SidebarMenuSub>
                     {platformItems.map(({ href, label, icon: Icon, tooltip }) => (
                         <SidebarMenuSubItem key={href}>
-                            <Link href={href} passHref>
-                                <SidebarMenuSubButton isActive={pathname === href} asChild>
+                            <Link href={href} asChild>
+                                <SidebarMenuSubButton isActive={pathname === href}>
                                     <div>
                                         <Icon />
                                         <span>{label}</span>
@@ -100,8 +98,8 @@ export function MainNav() {
         </Collapsible>
         <div className="flex-1" />
         <SidebarMenuItem>
-            <Link href={settingsItem.href} passHref>
-                <SidebarMenuButton isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip} asChild>
+            <Link href={settingsItem.href} asChild>
+                <SidebarMenuButton isActive={pathname === settingsItem.href} tooltip={settingsItem.tooltip}>
                     <div>
                         <Settings />
                         <span>{settingsItem.label}</span>
