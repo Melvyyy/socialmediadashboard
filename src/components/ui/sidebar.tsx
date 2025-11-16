@@ -707,7 +707,7 @@ SidebarMenuSubItem.displayName = "SidebarMenuSubItem"
 
 const SidebarMenuSubButton = React.forwardRef<
   HTMLAnchorElement,
-  React.ComponentProps<"a"> & {
+  Omit<React.ComponentProps<"a">, "href"> & {
     asChild?: boolean
     size?: "sm" | "md"
     isActive?: boolean
