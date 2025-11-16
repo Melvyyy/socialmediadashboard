@@ -84,11 +84,9 @@ export function MainNav() {
                     {platformItems.map(({ href, label, icon: Icon, tooltip }) => (
                         <SidebarMenuSubItem key={href}>
                              <Link href={href} asChild>
-                                <SidebarMenuSubButton asChild isActive={pathname === href}>
-                                    <a>
-                                        <Icon />
-                                        <span>{label}</span>
-                                    </a>
+                                <SidebarMenuSubButton isActive={pathname === href}>
+                                    <Icon />
+                                    <span>{label}</span>
                                 </SidebarMenuSubButton>
                             </Link>
                         </SidebarMenuSubItem>
